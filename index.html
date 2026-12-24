@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engleski od nule: 3 Čarobna Mosta</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Konfeti sloj za proslavu tačnog odgovora iz prvog pokušaja -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- GORNJA TRAKA SA 3 UVIJEK VIDLJIVA PREKIDAČA + AUTO-ZVUK -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button id="btn-brand-home" class="brand-btn" type="button" title="Nazad na početak" aria-label="Engleski od nule: 3 Čarobna Mosta — Nazad na početak">
+        <span class="brand-icon" aria-hidden="true">🌉</span>
+        <span class="brand-text">
+          <strong>Engleski od nule</strong>
+          <small>3 Čarobna Mosta</small>
+        </span>
+      </button>
+
+      <div class="controls-bar" role="toolbar" aria-label="Podešavanja pomoći i zvuka">
+        <!-- 1. Brzina zvuka -->
+        <button id="toggle-speed" class="ctrl-pill" type="button" aria-pressed="true" title="Promijeni brzinu čitanja">
+          <span class="ctrl-icon" aria-hidden="true">🐢</span>
+          <span class="ctrl-label">Sporo (0.72x)</span>
+        </button>
+
+        <!-- 2. Pomoć za čitanje ("štake") -->
+        <button id="toggle-phonetics" class="ctrl-pill active" type="button" aria-pressed="true" title="Prikaži ili sakrij naški izgovor ispod riječi">
+          <span class="ctrl-icon" aria-hidden="true">🗣️</span>
+          <span class="ctrl-label">Štake: DA</span>
+        </button>
+
+        <!-- 3. Prevod na naš jezik -->
+        <button id="toggle-translation" class="ctrl-pill active" type="button" aria-pressed="true" title="Prikaži ili sakrij prevod na naš jezik">
+          <span class="ctrl-icon" aria-hidden="true">💬</span>
+          <span class="ctrl-label">Prevod: DA</span>
+        </button>
+
+        <!-- 4. Auto-čitanje i zvučni efekti -->
+        <button id="toggle-autosound" class="ctrl-pill active" type="button" aria-pressed="true" title="Automatski pročitaj rečenicu i pusti blage zvučne efekte">
+          <span class="ctrl-icon" aria-hidden="true">🔊</span>
+          <span class="ctrl-label">Auto-zvuk</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- ===================================================================
+         POGLED 1: POČETNA STRANICA / MAPA NIVOA ("Tvoj put od nule")
+         =================================================================== -->
+    <section id="view-home" class="view active" aria-labelledby="home-title">
+      <div class="hero-card">
+        <div class="hero-left">
+          <h1 id="home-title">Tvoj put od nule</h1>
+          <p class="hero-sub">Bez žurbe, bez ocjena i bez straha. Samo <strong>Glumci</strong>, <strong>Zlatna S-ekipa 👑</strong> i <strong>3 Čarobna Mosta</strong>!</p>
+        </div>
+
+        <div class="stats-grid" aria-label="Tvoj napredak">
+          <div class="stat-box stat-stars">
+            <span class="stat-emoji" aria-hidden="true">⭐</span>
+            <div>
+              <div class="stat-value" id="stat-stars-text">0 / 204</div>
+              <div class="stat-label">Zvjezdice</div>
+            </div>
+          </div>
+          <div class="stat-box stat-xp">
+            <span class="stat-emoji" aria-hidden="true">⚡</span>
+            <div>
+              <div class="stat-value" id="stat-xp-text">0 XP</div>
+              <div class="stat-label">Poeni</div>
+            </div>
+          </div>
+          <div class="stat-box stat-streak">
+            <span class="stat-emoji" aria-hidden="true">🔥</span>
+            <div>
+              <div class="stat-value" id="stat-streak-text">0</div>
+              <div class="stat-label">Niz tačnih</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="overall-progress">
+          <div class="progress-track" id="overall-progress-track" role="progressbar" aria-label="Ukupan napredak" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress-fill" id="overall-progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Brza legenda 3 mosta + Zlatna S-ekipa -->
+      <div class="bridges-strip" role="region" aria-label="Pregled 3 čarobna mosta">
+        <div class="bridge-chip chip-gold">
+          <span aria-hidden="true">👑</span>
+          <div><strong>Zlatna S-ekipa</strong><small>He, She, It → uvijek S!</small></div>
+        </div>
+        <div class="bridge-chip chip-blue">
+          <span aria-hidden="true">🔵</span>
+          <div><strong>TO BE (am/is/are)</strong><small>Ko si / Kakav si / Gdje si</small></div>
+        </div>
+        <div class="bridge-chip chip-green">
+          <span aria-hidden="true">🟢</span>
+          <div><strong>TO HAVE (have/has)</strong><small>Šta imaš</small></div>
+        </div>
+        <div class="bridge-chip chip-orange">
+          <span aria-hidden="true">🟠</span>
+          <div><strong>TO DO (do/does)</strong><small>Šta radiš / Ključ za pitanja</small></div>
+        </div>
+      </div>
+
+      <!-- Dugme za ponavljanje teških rečenica (prikazuje se samo kad ih ima) -->
+      <div id="difficult-banner" class="difficult-banner hidden" role="region" aria-label="Teške rečenice za vježbu">
+        <div class="difficult-info">
+          <span class="difficult-icon" aria-hidden="true">🎯</span>
+          <div>
+            <strong>Teške rečenice za vježbu (<span id="difficult-count">0</span>)</strong>
+            <p>Ovdje čuvamo rečenice na kojima si ranije zapeo — super za brzo ponavljanje!</p>
+          </div>
+        </div>
+        <button id="btn-play-difficult" class="btn btn-gold" type="button">Vježbaj teške rečenice →</button>
+      </div>
+
+      <!-- Mapa nivoa -->
+      <div id="level-map" class="level-map" aria-label="Mapa nivoa"></div>
+
+      <!-- Roditeljski mod & Reset napretka -->
+      <footer class="home-footer">
+        <label class="parent-toggle" for="checkbox-parent-mode">
+          <input type="checkbox" id="checkbox-parent-mode" />
+          <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+          <span class="parent-label">🔓 Roditeljski mod <small>(otključaj sve nivoe odmah)</small></span>
+        </label>
+
+        <button id="btn-open-reset" class="btn-ghost-danger" type="button" aria-haspopup="dialog" aria-controls="reset-modal">
+          🗑️ Resetuj napredak
+        </button>
+      </footer>
+    </section>
+
+    <!-- ===================================================================
+         POGLED 2: LEKCIJA ("Nauči prvo")
+         =================================================================== -->
+    <section id="view-lesson" class="view" aria-labelledby="lesson-title">
+      <div class="subview-header">
+        <button id="btn-lesson-back" class="btn btn-secondary" type="button">← Nazad na mapu</button>
+        <div class="subview-title-wrap">
+          <span id="lesson-badge" class="level-badge">Nivo 0</span>
+          <h2 id="lesson-title">Naslov lekcije</h2>
+        </div>
+      </div>
+
+      <div id="lesson-content" class="lesson-content"></div>
+
+      <div class="lesson-footer">
+        <button id="btn-lesson-to-game" class="btn btn-primary btn-xl" type="button">
+          Igraj zadatke 🎮 →
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         POGLED 3: IGRA / ZADACI ("Igraj zadatke")
+         =================================================================== -->
+    <section id="view-game" class="view" aria-label="Zadaci za vježbu">
+      <div class="game-hud">
+        <button id="btn-game-back" class="btn btn-secondary" type="button">← Mapa</button>
+        <div class="hud-center">
+          <div class="hud-meta">
+            <span id="game-level-badge" class="level-badge">Nivo 1</span>
+            <span id="game-counter" class="hud-counter" aria-live="polite">1 / 12</span>
+          </div>
+          <div class="progress-track" id="game-progress-track" role="progressbar" aria-label="Napredak u zadacima" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress-fill" id="game-progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="hud-stars" aria-label="Osvojene zvjezdice u ovoj rundi">
+          <span aria-hidden="true">⭐</span>
+          <strong id="game-run-stars" aria-live="polite">0</strong>
+        </div>
+      </div>
+
+      <div id="task-stage" class="task-stage"></div>
+    </section>
+
+    <!-- ===================================================================
+         POGLED 4: ZAVRŠNI EKRAN NIVOA (REZULTAT + GREŠKE)
+         =================================================================== -->
+    <section id="view-summary" class="view" aria-labelledby="summary-title">
+      <div class="summary-card">
+        <div class="summary-trophy" id="summary-trophy" aria-hidden="true">🏆</div>
+        <h2 id="summary-title">Bravo, majstore!</h2>
+        <p id="summary-subtitle" class="summary-sub"></p>
+
+        <div class="summary-stats">
+          <div class="summary-stat">
+            <span class="summary-stat-val" id="summary-stars">0 / 24</span>
+            <span class="summary-stat-lbl">⭐ Zvjezdice</span>
+          </div>
+          <div class="summary-stat">
+            <span class="summary-stat-val" id="summary-percent">100%</span>
+            <span class="summary-stat-lbl">🎯 Iz prvog pokušaja</span>
+          </div>
+          <div class="summary-stat">
+            <span class="summary-stat-val" id="summary-xp">+120 XP</span>
+            <span class="summary-stat-lbl">⚡ Osvojeno</span>
+          </div>
+        </div>
+
+        <div id="summary-mistakes-box" class="mistakes-box hidden">
+          <h3>📝 Ovdje si kratko zapeo (vrijedi baciti pogled):</h3>
+          <ul id="summary-mistakes-list" class="mistakes-list"></ul>
+        </div>
+
+        <div class="summary-actions">
+          <button id="btn-retry-mistakes" class="btn btn-gold hidden" type="button">
+            🔁 Ponovi samo ono gdje sam zapeo
+          </button>
+          <button id="btn-next-level" class="btn btn-primary" type="button">
+            Sljedeći nivo →
+          </button>
+          <button id="btn-summary-home" class="btn btn-secondary" type="button">
+            Nazad na mapu
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL ZA POTVRDU RESETA NAPRETKA -->
+  <div id="reset-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="reset-modal-title" aria-describedby="reset-modal-desc">
+    <div class="modal-box">
+      <h3 id="reset-modal-title">Resetovati cijeli napredak?</h3>
+      <p id="reset-modal-desc">Ovo će obrisati sve osvojene zvjezdice, XP poene, niz tačnih odgovora i listu teških rečenica. Nivoi će se vratiti na početak.</p>
+      <div class="modal-actions">
+        <button id="btn-cancel-reset" class="btn btn-secondary" type="button">Odustani</button>
+        <button id="btn-confirm-reset" class="btn btn-danger-soft" type="button">Da, resetuj sve</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Učitavanje podataka i logike (100% offline, bez eksternih fajlova) -->
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

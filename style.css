@@ -1,0 +1,1797 @@
+/* ============================================================================
+ * ENGLESKI OD NULE: 3 ČAROBNA MOSTA — DIZAJN (style.css)
+ * Moderan, svjež, tamno-plavi gejmerski stil, 100% offline (sistemski fontovi).
+ * Sva dugmad >= 56px visine za lak klik na tabletu i računaru.
+ * ============================================================================ */
+
+:root {
+  --bg-deep: #080e1d;
+  --bg-main: #0d162b;
+  --bg-card: #15223e;
+  --bg-card-hover: #1c2d52;
+  --bg-elevated: #1e3158;
+
+  --text-main: #f8fafc;
+  --text-soft: #d5e0ee;
+  --text-muted: #a3b3c9;
+
+  --border-subtle: rgba(148, 163, 184, 0.24);
+  --border-strong: rgba(148, 163, 184, 0.46);
+
+  /* Boje 3 čarobna mosta + Zlatna S-ekipa */
+  --blue: #38bdf8;
+  --blue-bright: #7dd3fc;
+  --blue-bg: rgba(56, 189, 248, 0.15);
+  --blue-border: rgba(56, 189, 248, 0.58);
+
+  --green: #34d399;
+  --green-bright: #6ee7b7;
+  --green-bg: rgba(52, 211, 153, 0.15);
+  --green-border: rgba(52, 211, 153, 0.58);
+
+  --orange: #fb923c;
+  --orange-bright: #fdba74;
+  --orange-bg: rgba(251, 146, 60, 0.15);
+  --orange-border: rgba(251, 146, 60, 0.58);
+
+  --gold: #fbbf24;
+  --gold-bright: #fde68a;
+  --gold-bg: rgba(251, 191, 36, 0.16);
+  --gold-border: rgba(251, 191, 36, 0.68);
+
+  --purple: #a78bfa;
+  --purple-bright: #c4b5fd;
+  --purple-bg: rgba(167, 139, 250, 0.16);
+  --purple-border: rgba(167, 139, 250, 0.58);
+
+  --focus-ring: #fbbf24;
+  --focus-glow: rgba(251, 191, 36, 0.26);
+
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.38);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Pristupačnost: jasan fokus-okvir pri navigaciji tastaturom */
+button,
+[role="button"],
+a,
+input[type="checkbox"] {
+  touch-action: manipulation;
+}
+
+button:focus-visible,
+[role="button"]:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--focus-glow);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: radial-gradient(circle at top center, #132245 0%, var(--bg-deep) 65%);
+  background-attachment: fixed;
+  color: var(--text-main);
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Konfeti platno */
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ============================================================================
+ * GORNJA TRAKA (UVIJEK VIDLJIVA)
+ * ============================================================================ */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(8, 14, 29, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.topbar-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  color: var(--text-main);
+  padding: 6px 10px;
+  min-height: 56px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.brand-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--border-subtle);
+}
+
+.brand-icon {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-text strong {
+  font-size: 1.05rem;
+  letter-spacing: 0.2px;
+}
+
+.brand-text small {
+  font-size: 0.8rem;
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.ctrl-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 56px;
+  padding: 8px 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-soft);
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.ctrl-pill:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-strong);
+}
+
+.ctrl-pill:active {
+  transform: scale(0.97);
+}
+
+.ctrl-pill.active {
+  background: var(--blue-bg);
+  border-color: var(--blue-border);
+  color: #ffffff;
+}
+
+.ctrl-pill.locked-mode {
+  background: rgba(148, 163, 184, 0.12);
+  border-color: var(--border-subtle);
+  color: var(--text-soft);
+  cursor: default;
+}
+
+/* ============================================================================
+ * GLAVNI KONTEJNER I POGLEDI
+ * ============================================================================ */
+.app-main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 20px 16px 56px;
+}
+
+.view {
+  display: none;
+  animation: fadeIn 0.22s ease;
+}
+
+.view.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================================
+ * OPŠTA DUGMAD (MIN 56PX VISINE)
+ * ============================================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 12px 22px;
+  border-radius: var(--radius-md);
+  border: 2px solid transparent;
+  font-family: inherit;
+  font-size: 1.02rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+  text-decoration: none;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(14, 165, 233, 0.32);
+}
+
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #0b1120;
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.3);
+}
+
+.btn-gold:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.btn-secondary {
+  background: var(--bg-card);
+  border-color: var(--border-strong);
+  color: var(--text-main);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--bg-card-hover);
+}
+
+.btn-xl {
+  min-height: 64px;
+  padding: 16px 32px;
+  font-size: 1.15rem;
+}
+
+.btn-danger-soft {
+  background: rgba(244, 63, 94, 0.2);
+  border-color: rgba(244, 63, 94, 0.6);
+  color: #fecdd3;
+}
+
+.btn-danger-soft:hover {
+  background: rgba(244, 63, 94, 0.32);
+}
+
+/* Dugme zvučnika pored svakog engleskog pojma */
+.speak-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 56px;
+  min-height: 56px;
+  padding: 0 12px;
+  border-radius: 14px;
+  border: 1.5px solid var(--blue-border);
+  background: var(--blue-bg);
+  color: #ffffff;
+  font-size: 1.35rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.12s ease, background 0.18s ease;
+}
+
+.speak-btn:hover {
+  background: rgba(56, 189, 248, 0.28);
+}
+
+.speak-btn:active {
+  transform: scale(0.94);
+}
+
+.speak-btn.speaking {
+  background: var(--blue);
+  color: #080e1d;
+  animation: pulseSpeak 0.7s infinite alternate;
+}
+
+@keyframes pulseSpeak {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+
+/* ============================================================================
+ * POČETNA STRANICA (HERO, STATISTIKA, LEGENDA, MAPA NIVOA)
+ * ============================================================================ */
+.hero-card {
+  background: linear-gradient(145deg, #162547 0%, #101b35 100%);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 18px;
+}
+
+.hero-left h1 {
+  margin: 0 0 6px;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  letter-spacing: -0.3px;
+}
+
+.hero-sub {
+  margin: 0 0 18px;
+  color: var(--text-soft);
+  font-size: 1.02rem;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.stat-box {
+  background: rgba(8, 14, 29, 0.55);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.stat-emoji {
+  font-size: 1.9rem;
+  line-height: 1;
+}
+
+.stat-value {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.stat-label {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.progress-track {
+  width: 100%;
+  height: 12px;
+  background: rgba(8, 14, 29, 0.75);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue), var(--green), var(--gold));
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+/* Traka 3 mosta */
+.bridges-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.bridge-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-card);
+}
+
+.bridge-chip span {
+  font-size: 1.45rem;
+  line-height: 1;
+}
+
+.bridge-chip strong {
+  display: block;
+  font-size: 0.94rem;
+  color: #ffffff;
+}
+
+.bridge-chip small {
+  display: block;
+  font-size: 0.8rem;
+  color: #e2e8f0;
+}
+
+.chip-gold { background: var(--gold-bg); border-color: var(--gold-border); }
+.chip-gold strong { color: var(--gold-bright); }
+.chip-blue { background: var(--blue-bg); border-color: var(--blue-border); }
+.chip-blue strong { color: var(--blue-bright); }
+.chip-green { background: var(--green-bg); border-color: var(--green-border); }
+.chip-green strong { color: var(--green-bright); }
+.chip-orange { background: var(--orange-bg); border-color: var(--orange-border); }
+.chip-orange strong { color: var(--orange-bright); }
+
+/* Baner za teške rečenice */
+.difficult-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--gold-bg);
+  border: 1.5px solid var(--gold-border);
+  margin-bottom: 20px;
+}
+
+.difficult-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.difficult-icon {
+  font-size: 2rem;
+}
+
+.difficult-info p {
+  margin: 2px 0 0;
+  color: var(--text-soft);
+  font-size: 0.92rem;
+}
+
+/* Mapa nivoa */
+.level-map {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.level-card {
+  position: relative;
+  background: var(--bg-card);
+  border: 2px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.level-card:hover:not(.locked) {
+  transform: translateY(-3px);
+}
+
+.level-card.theme-purple { border-color: var(--purple-border); }
+.level-card.theme-purple:hover:not(.locked) { box-shadow: 0 14px 34px rgba(167, 139, 250, 0.18); }
+.level-card.theme-purple .level-badge { background: var(--purple-bg); color: var(--purple-bright); }
+
+.level-card.theme-blue { border-color: var(--blue-border); }
+.level-card.theme-blue:hover:not(.locked) { box-shadow: 0 14px 34px rgba(56, 189, 248, 0.18); }
+.level-card.theme-blue .level-badge { background: var(--blue-bg); color: var(--blue-bright); }
+
+.level-card.theme-green { border-color: var(--green-border); }
+.level-card.theme-green:hover:not(.locked) { box-shadow: 0 14px 34px rgba(52, 211, 153, 0.18); }
+.level-card.theme-green .level-badge { background: var(--green-bg); color: var(--green-bright); }
+
+.level-card.theme-orange { border-color: var(--orange-border); }
+.level-card.theme-orange:hover:not(.locked) { box-shadow: 0 14px 34px rgba(251, 146, 60, 0.18); }
+.level-card.theme-orange .level-badge { background: var(--orange-bg); color: var(--orange-bright); }
+
+.level-card.theme-gold { border-color: var(--gold-border); }
+.level-card.theme-gold:hover:not(.locked) { box-shadow: 0 14px 34px rgba(251, 191, 36, 0.2); }
+.level-card.theme-gold .level-badge { background: var(--gold-bg); color: var(--gold-bright); }
+
+.level-card.locked {
+  opacity: 0.64;
+  filter: grayscale(0.32);
+  border-color: var(--border-subtle);
+}
+
+.level-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.level-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.level-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: rgba(8, 14, 29, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+  flex-shrink: 0;
+}
+
+.level-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+.level-card h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.level-subtitle {
+  margin: 4px 0 0;
+  color: var(--text-soft);
+  font-size: 0.92rem;
+}
+
+.level-stars-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(8, 14, 29, 0.65);
+  border: 1px solid var(--border-subtle);
+  font-weight: 800;
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+
+.level-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.level-locked-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: rgba(8, 14, 29, 0.58);
+  color: var(--text-soft);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+/* Footer na početnoj */
+.home-footer {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.parent-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  min-height: 56px;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-subtle);
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.parent-toggle:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-strong);
+}
+
+.parent-toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  pointer-events: none;
+}
+
+.parent-toggle input:focus-visible + .switch-track {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--focus-glow);
+}
+
+.parent-toggle:has(input:focus-visible) {
+  border-color: var(--focus-ring);
+}
+
+.switch-track {
+  width: 48px;
+  height: 28px;
+  border-radius: 999px;
+  background: #334155;
+  position: relative;
+  transition: background 0.2s ease;
+  flex-shrink: 0;
+}
+
+.switch-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 0.2s ease;
+}
+
+.parent-toggle input:checked + .switch-track {
+  background: var(--gold);
+}
+
+.parent-toggle input:checked + .switch-track .switch-thumb {
+  transform: translateX(20px);
+}
+
+.parent-label {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.parent-label small {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.btn-ghost-danger {
+  min-height: 56px;
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(244, 63, 94, 0.35);
+  background: transparent;
+  color: #fda4af;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.btn-ghost-danger:hover {
+  background: rgba(244, 63, 94, 0.14);
+}
+
+/* ============================================================================
+ * PODPOGLEDI: LEKCIJE ("Nauči prvo")
+ * ============================================================================ */
+.subview-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.subview-title-wrap h2 {
+  margin: 2px 0 0;
+  font-size: 1.65rem;
+}
+
+.lesson-intro {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 18px 22px;
+  font-size: 1.08rem;
+  color: var(--text-soft);
+  margin-bottom: 18px;
+}
+
+.lesson-tip {
+  background: var(--gold-bg);
+  border: 1.5px solid var(--gold-border);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  margin-top: 18px;
+  font-weight: 600;
+  color: #fef3c7;
+}
+
+/* Kartice glumaca (Nivo 0) */
+.actors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.actor-card {
+  background: var(--bg-card);
+  border: 2px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  min-height: 56px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.actor-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--blue-border);
+}
+
+.actor-card.golden {
+  border-color: var(--gold-border);
+  background: linear-gradient(160deg, rgba(251, 191, 36, 0.14) 0%, var(--bg-card) 75%);
+}
+
+.actor-card.pop {
+  animation: cardPop 0.35s ease;
+  box-shadow: 0 0 28px rgba(56, 189, 248, 0.4);
+}
+
+.actor-card.golden.pop {
+  box-shadow: 0 0 28px rgba(251, 191, 36, 0.45);
+}
+
+@keyframes cardPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.07); }
+  100% { transform: scale(1); }
+}
+
+.actor-emoji {
+  font-size: 3rem;
+  line-height: 1.1;
+}
+
+.actor-en {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.actor-phonetic {
+  font-size: 1rem;
+  color: var(--blue-bright);
+  font-weight: 700;
+}
+
+.actor-bs {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--green-bright);
+}
+
+.actor-team-pill {
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-soft);
+}
+
+.actor-card.golden .actor-team-pill {
+  background: var(--gold-bg);
+  color: var(--gold-bright);
+  border: 1px solid var(--gold-border);
+}
+
+.actor-note {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin: 4px 0 0;
+}
+
+/* Skriveni glumci primjeri (Nivo 0.5) */
+.hidden-examples-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.hidden-ex-card {
+  background: var(--bg-card);
+  border: 2px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hidden-ex-card.golden {
+  border-color: var(--gold-border);
+  background: linear-gradient(150deg, rgba(251, 191, 36, 0.12), var(--bg-card));
+}
+
+.hidden-ex-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hidden-ex-eq {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.hidden-ex-to {
+  padding: 4px 12px;
+  border-radius: 10px;
+  background: var(--blue-bg);
+  border: 1px solid var(--blue-border);
+  color: #ffffff;
+}
+
+.hidden-ex-card.golden .hidden-ex-to {
+  background: var(--gold-bg);
+  border-color: var(--gold-border);
+  color: var(--gold-bright);
+}
+
+.hidden-ex-card.golden .hidden-ex-to .en-word {
+  color: var(--gold-bright);
+}
+
+/* Kartice pravila (Nivoi 1, 2, 3, 4, 5, 6) */
+.rules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 14px;
+}
+
+.rule-card {
+  background: var(--bg-card);
+  border: 2px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rule-card.golden {
+  border-color: var(--gold-border);
+  background: linear-gradient(160deg, rgba(251, 191, 36, 0.12), var(--bg-card));
+}
+
+.rule-badge {
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  background: var(--blue-bg);
+  color: var(--blue-bright);
+  border: 1px solid var(--blue-border);
+}
+
+.rule-card.golden .rule-badge {
+  background: var(--gold-bg);
+  color: var(--gold-bright);
+  border-color: var(--gold-border);
+}
+
+.rule-card h3 {
+  margin: 0;
+  font-size: 1.18rem;
+}
+
+.rule-card p {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.96rem;
+}
+
+.rule-example {
+  margin-top: auto;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(8, 14, 29, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.rule-example-text strong {
+  display: block;
+  font-size: 1.08rem;
+  color: #ffffff;
+}
+
+.rule-example-text small {
+  color: var(--green);
+  font-weight: 600;
+}
+
+/* Interaktivni "Sastavi rečenicu" (Nivo 1) */
+.builder-box {
+  margin-top: 22px;
+  background: linear-gradient(155deg, #13284d 0%, #101d38 100%);
+  border: 2px solid var(--blue-border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+}
+
+.builder-box h3 {
+  margin: 0 0 6px;
+  font-size: 1.3rem;
+}
+
+.builder-box > p {
+  margin: 0 0 16px;
+  color: var(--text-soft);
+}
+
+.builder-step-label {
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--blue);
+  margin: 14px 0 8px;
+}
+
+.builder-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.builder-chip {
+  min-height: 56px;
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.12s ease;
+}
+
+.builder-chip:hover {
+  background: var(--bg-card-hover);
+}
+
+.builder-chip.selected {
+  border-color: var(--blue);
+  background: var(--blue-bg);
+  color: #ffffff;
+}
+
+.builder-chip.golden-chip.selected {
+  border-color: var(--gold);
+  background: var(--gold-bg);
+  color: #fef3c7;
+}
+
+.builder-result {
+  margin-top: 18px;
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background: rgba(8, 14, 29, 0.78);
+  border: 1.5px solid var(--blue-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.builder-sentence-display {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.65rem;
+  font-weight: 900;
+}
+
+.builder-bridge-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 15px;
+  border-radius: 12px;
+  background: var(--blue);
+  color: #080e1d;
+  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);
+}
+
+.builder-bridge-pill .en-word {
+  color: #080e1d;
+  font-weight: 900;
+}
+
+.builder-bridge-pill .phonetic {
+  color: #08152b;
+  font-weight: 800;
+  font-size: 0.86rem;
+}
+
+.builder-bs {
+  margin-top: 6px;
+  color: var(--green-bright);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.lesson-footer {
+  margin-top: 26px;
+  display: flex;
+  justify-content: center;
+}
+
+/* ============================================================================
+ * POGLED IGRE (HUD, KARTICA ZADATKA, RIJEČI SA ŠTAKAMA, ODGOVORI)
+ * ============================================================================ */
+.game-hud {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.hud-center {
+  flex: 1;
+}
+
+.hud-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.hud-counter {
+  font-weight: 800;
+  color: var(--text-soft);
+}
+
+.hud-stars {
+  min-height: 56px;
+  padding: 0 16px;
+  border-radius: var(--radius-md);
+  background: var(--gold-bg);
+  border: 1.5px solid var(--gold-border);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.15rem;
+  color: var(--gold);
+}
+
+.task-stage {
+  background: var(--bg-card);
+  border: 2px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.task-stage.bridge-be {
+  border-color: var(--blue-border);
+  box-shadow: var(--shadow-card), 0 0 28px rgba(56, 189, 248, 0.12);
+}
+
+.task-stage.bridge-have {
+  border-color: var(--green-border);
+  box-shadow: var(--shadow-card), 0 0 28px rgba(52, 211, 153, 0.12);
+}
+
+.task-stage.bridge-do {
+  border-color: var(--orange-border);
+  box-shadow: var(--shadow-card), 0 0 28px rgba(251, 146, 60, 0.12);
+}
+
+.task-stage.bridge-gold {
+  border-color: var(--gold-border);
+  box-shadow: var(--shadow-card), 0 0 28px rgba(251, 191, 36, 0.14);
+}
+
+.task-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.task-instruction {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+/* Veliki prikaz rečenice / zadatka */
+.sentence-box {
+  background: rgba(8, 14, 29, 0.65);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 26px 22px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.sentence-main-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.task-emoji-big {
+  font-size: 3.4rem;
+  line-height: 1;
+}
+
+.sentence-words {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px 12px;
+  font-size: clamp(1.55rem, 3.6vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+/* Riječ sa štakama (naški izgovor ispod) */
+.word-unit {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: top;
+}
+
+.en-word {
+  color: #ffffff;
+}
+
+.phonetic {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--blue-bright);
+  margin-top: 2px;
+  letter-spacing: 0.2px;
+  line-height: 1.25;
+}
+
+body.hide-phonetics .phonetic {
+  display: none;
+}
+
+/* Podvlačenje glumca kad dijete pogriješi */
+.actor-highlight {
+  padding: 2px 10px;
+  border-radius: 10px;
+  border-bottom: 4px solid var(--blue);
+  background: var(--blue-bg);
+}
+
+.actor-highlight.golden-actor {
+  border-bottom-color: var(--gold);
+  background: var(--gold-bg);
+}
+
+/* Praznina u rečenici */
+.blank-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 92px;
+  padding: 2px 14px;
+  border-radius: 12px;
+  border: 2.5px dashed var(--blue);
+  background: rgba(56, 189, 248, 0.1);
+  color: var(--blue);
+  font-weight: 900;
+}
+
+.blank-slot.filled {
+  border-style: solid;
+  border-color: var(--green);
+  background: var(--green-bg);
+  color: var(--green-bright);
+  animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.blank-slot.filled .phonetic {
+  color: #a7f3d0;
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.84); opacity: 0.7; }
+  65% { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Prevod ispod rečenice */
+.translation-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(52, 211, 153, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  color: #a7f3d0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.actor-clue-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--gold-bg);
+  border: 1px solid var(--gold-border);
+  color: #fef3c7;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+/* Pomoćna dugmad za Nivoe 5 i 6 */
+.clue-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+/* Korak 1 u Nivou 4 ("Lovac na slovo S") */
+.hunter-step-box {
+  background: var(--gold-bg);
+  border: 2px solid var(--gold-border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.hunter-step-box h3 {
+  margin: 0 0 14px;
+  font-size: 1.2rem;
+  color: #fef3c7;
+}
+
+.hunter-yn-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  max-width: 460px;
+  margin: 0 auto;
+}
+
+/* Dugmad za odgovore */
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.option-btn {
+  min-height: 76px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  border: 2.5px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1.45rem;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease, opacity 0.2s ease;
+}
+
+.option-btn:hover:not(:disabled) {
+  background: #284070;
+  border-color: var(--blue);
+  transform: translateY(-2px);
+}
+
+.option-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.option-btn .phonetic {
+  font-size: 0.9rem;
+}
+
+/* Zlatno slovo S na kraju u Nivou 4 */
+.gold-s {
+  color: var(--gold);
+  text-shadow: 0 0 10px rgba(251, 191, 36, 0.55);
+}
+
+/* Blagi stres-free efekat greške (posivi i blago zatrese, BEZ agresivnog crvenog) */
+.option-btn.wrong-soft {
+  background: rgba(100, 116, 139, 0.22);
+  border-color: rgba(148, 163, 184, 0.3);
+  color: var(--text-muted);
+  opacity: 0.58;
+  cursor: not-allowed;
+  animation: gentleShake 0.36s ease;
+}
+
+.option-btn.wrong-soft .en-word,
+.option-btn.wrong-soft .phonetic {
+  color: var(--text-muted);
+}
+
+@keyframes gentleShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-4px); }
+}
+
+.option-btn.correct-hit {
+  background: var(--green-bg);
+  border-color: var(--green);
+  color: #ffffff;
+  box-shadow: 0 0 24px rgba(52, 211, 153, 0.38);
+  animation: correctPop 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.option-btn.correct-hit .phonetic {
+  color: #a7f3d0;
+}
+
+@keyframes correctPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+/* Topla povratna poruka (nikad agresivna) */
+.feedback-banner {
+  margin-top: 18px;
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  font-size: 1.05rem;
+  font-weight: 700;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  animation: fadeIn 0.2s ease;
+}
+
+.feedback-banner.warm-hint {
+  background: var(--gold-bg);
+  border: 2px solid var(--gold-border);
+  color: #fef3c7;
+}
+
+.feedback-banner.success {
+  background: var(--green-bg);
+  border: 2px solid var(--green-border);
+  color: #ecfdf5;
+}
+
+.feedback-text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.feedback-stars-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(8, 14, 29, 0.55);
+  color: var(--gold);
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+
+/* ============================================================================
+ * ZAVRŠNI EKRAN NIVOA (SUMMARY)
+ * ============================================================================ */
+.summary-card {
+  background: var(--bg-card);
+  border: 2px solid var(--gold-border);
+  border-radius: var(--radius-lg);
+  padding: 32px 24px;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.summary-trophy {
+  font-size: 4rem;
+  line-height: 1.1;
+  margin-bottom: 8px;
+  animation: trophyBounce 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes trophyBounce {
+  0% { transform: scale(0.75) translateY(8px); opacity: 0; }
+  65% { transform: scale(1.08) translateY(-3px); opacity: 1; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.summary-card h2 {
+  margin: 0 0 6px;
+  font-size: 1.9rem;
+}
+
+.summary-sub {
+  margin: 0 0 22px;
+  color: var(--text-soft);
+  font-size: 1.05rem;
+}
+
+.summary-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.summary-stat {
+  background: rgba(8, 14, 29, 0.65);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px 12px;
+}
+
+.summary-stat-val {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.summary-stat-lbl {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.mistakes-box {
+  text-align: left;
+  background: rgba(8, 14, 29, 0.55);
+  border: 1.5px solid var(--gold-border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  margin-bottom: 22px;
+}
+
+.mistakes-box h3 {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  color: var(--gold);
+}
+
+.mistakes-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mistake-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.mistake-item strong {
+  display: block;
+  color: #ffffff;
+}
+
+.mistake-item small {
+  color: var(--text-soft);
+}
+
+.summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* ============================================================================
+ * MODAL ZA POTVRDU RESETA
+ * ============================================================================ */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 8, 18, 0.82);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 200;
+  animation: fadeIn 0.18s ease;
+}
+
+.modal-box {
+  background: var(--bg-card);
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  max-width: 440px;
+  width: 100%;
+  box-shadow: var(--shadow-card);
+  animation: modalPop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes modalPop {
+  from { opacity: 0; transform: scale(0.95) translateY(6px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-box h3 {
+  margin: 0 0 10px;
+  font-size: 1.3rem;
+}
+
+.modal-box p {
+  margin: 0 0 20px;
+  color: var(--text-soft);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* ============================================================================
+ * RESPONZIVNOST (TABLET 768px–1024px I MOBITEL <600px)
+ * Sva interaktivna dugmad zadržavaju min-height >= 56px na svim ekranima.
+ * ============================================================================ */
+@media (max-width: 1024px) {
+  .topbar-inner {
+    padding: 10px 14px;
+    gap: 8px;
+  }
+  .app-main {
+    padding: 18px 16px 48px;
+  }
+  .bridges-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .level-card {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 820px) {
+  .topbar-inner {
+    justify-content: center;
+  }
+  .controls-bar {
+    justify-content: center;
+  }
+  .level-map {
+    grid-template-columns: 1fr;
+  }
+  .builder-result {
+    justify-content: center;
+    text-align: center;
+  }
+  .builder-sentence-display {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar-inner {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  .brand-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .controls-bar {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    width: 100%;
+    gap: 8px;
+  }
+  .ctrl-pill {
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 0.88rem;
+  }
+  .hero-card {
+    padding: 18px 16px;
+  }
+  .stats-grid,
+  .summary-stats {
+    grid-template-columns: 1fr;
+  }
+  .bridges-strip {
+    grid-template-columns: 1fr;
+  }
+  .difficult-banner .btn {
+    width: 100%;
+  }
+  .level-actions {
+    grid-template-columns: 1fr;
+  }
+  .home-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .parent-toggle,
+  .btn-ghost-danger {
+    width: 100%;
+    justify-content: center;
+  }
+  .game-hud {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .hud-center {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .hud-stars {
+    margin-left: auto;
+  }
+  .hunter-yn-grid {
+    grid-template-columns: 1fr;
+  }
+  .options-grid {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+  }
+  .task-stage {
+    padding: 18px 14px;
+  }
+  .sentence-box {
+    padding: 18px 14px;
+  }
+  .builder-box {
+    padding: 16px 14px;
+  }
+  .builder-sentence-display {
+    font-size: 1.35rem;
+  }
+  .feedback-banner {
+    padding: 14px 14px;
+  }
+  .feedback-banner .btn {
+    width: 100%;
+  }
+  .summary-card {
+    padding: 24px 16px;
+  }
+  .summary-actions {
+    flex-direction: column;
+  }
+  .summary-actions .btn {
+    width: 100%;
+  }
+  .modal-actions {
+    flex-direction: column-reverse;
+  }
+  .modal-actions .btn {
+    width: 100%;
+  }
+}
+
+/* Poštovanje korisničke postavke za smanjene animacije */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
